@@ -16,7 +16,7 @@ app.use('/api/cart', require('./routes/cart'));
 // Frontend React construit (client/dist copié dans server/public)
 const publicDir = path.join(__dirname, 'public');
 app.use(express.static(publicDir));
-app.get(/^(?!/api).*/, (req, res) => res.sendFile(path.join(publicDir, 'index.html')));
+app.get('*', (req, res) => res.sendFile(path.join(publicDir, 'index.html')));
 
 // Gestion des erreurs
 app.use((err, req, res, next) => {
