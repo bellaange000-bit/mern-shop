@@ -17,11 +17,11 @@ Boutique en ligne MERN (MongoDB, Express, React, Node) - checkpoint GoMyCode « 
 
 ## Déploiement Azure
 - Base de données : MongoDB Atlas (cluster gratuit)
-- Azure App Service (Node 20) avec déploiement depuis ce dépôt GitHub (Deployment Center)
+- Azure App Service (Node 22) avec déploiement depuis ce dépôt GitHub (Deployment Center)
 - Variables d application (Configuration) : MONGODB_URI, JWT_SECRET, SCM_DO_BUILD_DURING_DEPLOYMENT=true
 - Commande de démarrage : npm start
 
-URL de l application déployée : (à compléter après le déploiement)
+URL de l'application déployée (Azure App Service) : https://mern-shop-bella-b2aybsameyaqfnay.westus3-01.azurewebsites.net
 
 ## Note
 Le paiement est simulé (aucune intégration Stripe/PayPal réelle).
