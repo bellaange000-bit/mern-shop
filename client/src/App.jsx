@@ -15,14 +15,14 @@ export default function App() {
   const [orders, setOrders] = useState([]);
   const [msg, setMsg] = useState('');
 
-  const loadProducts = useCallback(() => {
+  useEffect(() => {
+    let stale = false; // ignore les réponses obsolètes (frappe rapide)
     const p = new URLSearchParams();
     if (q) p.set('q', q);
     if (category) p.set('category', category);
-    api('/products?' + p).then(setProducts).catch((e) => setMsg(e.message));
+    api('/products?' + p).then((r) => { if (!stale) setProducts(r); }).catch((e) => { if (!stale) setMsg(e.message); });
+    return () => { stale = true; };
   }, [q, category]);
-
-  useEffect(loadProducts, [loadProducts]);
   useEffect(() => { api('/products/categories').then(setCategories).catch(() => {}); }, []);
   const loadCart = useCallback(() => { if (token) api('/cart', { token }).then(setCart).catch(() => {}); }, [token]);
   useEffect(loadCart, [loadCart]);
